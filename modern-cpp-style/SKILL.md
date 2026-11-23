@@ -24,7 +24,7 @@ When reviewing, group findings by severity, and for each finding give: location 
 ### Critical (UB / leaks / correctness)
 1. `parse()` line 12 — `buf.size() - 1` underflows when `buf` is empty.
    ```cpp
-   for (decltype(buf.size()) i{1}; i < buf.size(); ++i) {
+   for (decltype(buf.size()) i{ 1 }; i < buf.size(); ++i) {
        compare(buf[i - 1], buf[i]);
    }
    ```
@@ -36,7 +36,8 @@ Finish with the full corrected version of the code when it is short enough to be
 ## 2. Variables, initialization, types
 
 **Initialization**
-- Prefer brace initialization to catch narrowing conversions. Use parentheses when the constructor overload matters. For example, `std::vector<int> values(10)` creates ten elements while `std::vector<int> values{10}` creates one element with value 10.
+- Put one space inside both braces of a nonempty single-line initializer, as in `const bool isFull{ mode == Mode::Full };`. Write empty initializers as `{}`.
+- Prefer brace initialization to catch narrowing conversions. Use parentheses when the constructor overload matters. For example, `std::vector<int> values(10)` creates ten elements while `std::vector<int> values{ 10 }` creates one element with value 10.
 - Value-initialize fundamental and trivial types with empty braces: `int count{}`, `double ratio{}`. For a later explicit reset to zero, plain assignment is fine: `count = 0;`.
 - For other POD/aggregate types, reset with empty `{}` instead of `{ 0 }` or `= 0` (`{ 0 }` only zeroes the first member explicitly and reads as if that were intended).
 
@@ -63,11 +64,12 @@ Finish with the full corrected version of the code when it is short enough to be
 |---|---|---|
 | Classes, structs, type aliases, enums | `PascalCase` | `AdcClippingDetector`, `ClippingReport` |
 | Enumerators | `PascalCase` | `CallPreamble::Header` |
-| Local variables, parameters | `snake_case` | `iq_samples`, `target_idx` |
+| Non-Boolean local variables and parameters | `snake_case` | `iq_samples`, `target_idx` |
 | Public functions and methods | `snake_case` | `process_data()`, `get_id()` |
-| Private/protected data members | `snake_case_` | `sample_rate_rx_`, `id_` |
+| Non-Boolean private/protected data members | `snake_case_` | `sample_rate_rx_`, `id_` |
 | Private/protected helper methods | `snake_case_()` | `log_error_()`, `calculate_internal_()` |
 
+- Name Boolean variables as lowerCamelCase predicates with a prefix such as `is`, `has`, or `can`, for example `isFull`, `hasPayload`, or `canTransmit`. This convention takes precedence over the general variable naming pattern. Preserve the trailing underscore for private and protected members.
 - Use domain terms and name functions after observable effects. Comments explain constraints, rationale, or non-obvious invariants.
 - **Never use leading underscores** (`_var`, `__var`). Names with a double underscore anywhere, or starting with an underscore followed by an uppercase letter, are reserved by ISO C++ for the implementation. A trailing underscore is collision-free.
 - **Scoped enums only.** Always `enum class`, never C-style `enum`.
@@ -106,9 +108,9 @@ Finish with the full corrected version of the code when it is short enough to be
 ## Self-check before answering
 
 Before sending generated code, scan it once against this list:
-- initialization selects the intended constructor and value
+- initialization selects the intended constructor and value, and brace spacing follows the initialization rule
 - `const` locals/methods; no `const` on by-value params
-- names: PascalCase types, snake_case functions/vars, trailing `_` on private members/helpers, no leading `_`
+- names: PascalCase types, snake_case functions and non-Boolean variables, lowerCamelCase Boolean predicates, trailing `_` on private members/helpers, no leading `_`
 - `enum class` (+ `operator+` if used as integer)
 - no raw owning pointers, no C-style casts, no needless `unsigned`
 - single-arg constructors `explicit`
