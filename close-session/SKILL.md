@@ -15,6 +15,8 @@ Run the applicable checks on the version being delivered. Reuse earlier results 
 
 ## Local handoff
 
+Save active notes as Markdown files directly inside the handoff directory. For automatic SessionStart discovery, include a separate line `Worktree: <absolute worktree root>` using the output of `git rev-parse --show-toplevel`. Keep the rest of the note in the user's language. Earlier free-form notes can still be found manually when resuming.
+
 Whenever a task needs a handoff, load Matt Pocock's `handoff/SKILL.md` from the active installation of `mattpocock/skills`. If unavailable locally, read the [upstream instructions on main](https://raw.githubusercontent.com/mattpocock/skills/main/skills/productivity/handoff/SKILL.md). Apply the loaded handoff procedure, including its current content requirements, to that task. Override its output destination with the path below and add the project-specific details to the same note. If both sources are unavailable, preserve the local task details and tell the user the upstream procedure could not be applied.
 
 Resolve the shared Git directory with `git rev-parse --path-format=absolute --git-common-dir`. Store the note under its `agent-handoff/` directory, shared across the clone's worktrees. Use the ticket identity as the key, otherwise the worktree and branch (or detached HEAD). Use filesystem-safe keys. Distinguish simultaneous work on the same ticket in different worktrees. Before replacing a note, verify its task and worktree match and it has not changed since reading it. On a conflict, preserve both versions with a unique filename. Outside Git, use a unique local temporary file.
