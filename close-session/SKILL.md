@@ -15,8 +15,10 @@ Run the applicable checks on the version being delivered. Reuse earlier results 
 
 ## Local handoff
 
+Whenever a task needs a handoff, load Matt Pocock's `handoff/SKILL.md` from the active installation of `mattpocock/skills`. If unavailable locally, read the [upstream instructions on main](https://raw.githubusercontent.com/mattpocock/skills/main/skills/productivity/handoff/SKILL.md). Apply the loaded handoff procedure, including its current content requirements, to that task. Override its output destination with the path below and add the project-specific details to the same note. If both sources are unavailable, preserve the local task details and tell the user the upstream procedure could not be applied.
+
 Resolve the shared Git directory with `git rev-parse --path-format=absolute --git-common-dir`. Store the note under its `agent-handoff/` directory, shared across the clone's worktrees. Use the ticket identity as the key, otherwise the worktree and branch (or detached HEAD). Use filesystem-safe keys. Distinguish simultaneous work on the same ticket in different worktrees. Before replacing a note, verify its task and worktree match and it has not changed since reading it. On a conflict, preserve both versions with a unique filename. Outside Git, use a unique local temporary file.
 
-Write a short Markdown note in the user's language. Identify the ticket, branch, worktree and HEAD. Record which changes remain local, what was tested and on which revision or dirty working copy, the blocker, and the next concrete action with its verification command or criterion. Reference existing specs and decisions by path. Keep credentials out of the note. On completion retire only the matching active note.
+Add the task-specific details to that Markdown note in the user's language. Identify the ticket, branch, worktree and HEAD. Record which changes remain local, what was tested and on which revision or dirty working copy, the blocker, and the next concrete action with its verification command or criterion. On completion retire only the matching active note.
 
 Report the outcome per task, commit IDs where applicable, checks and their limitations, ticket status, and the path to any handoff. A fresh agent can resume from that path after comparing the recorded state with the current worktree.
