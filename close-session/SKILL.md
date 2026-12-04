@@ -7,11 +7,17 @@ When resuming, read the local handoff described below. Match the user's task and
 
 Identify the task from the conversation, worktree and linked spec or ticket. Read its acceptance criteria and applicable project rules. Inspect HEAD, staged, unstaged and untracked changes. Keep unrelated work, including other people's staged changes, intact. If several tasks were in scope, assess each separately.
 
-Run the applicable checks on the version being delivered. Reuse earlier results when they cover that same version. Record agreed decisions and update the documentation affected by the delivered behavior. Follow the project's commit and push policy. Publish intermediate session notes only on the user's explicit request.
+Run the applicable checks on the version being delivered. Reuse earlier results when they cover that same version. Record agreed decisions and update the documentation affected by the delivered behavior. Follow the project's commit policy. Publish intermediate session notes only on the user's explicit request.
 
 - **Ready.** When every acceptance criterion has evidence, inspect the exact proposed commit and commit the task's code and documentation if needed. Complete any required delivery steps before closing its ticket through the project's tracker workflow. Confirm the resulting state. If delivery or closure fails, preserve the remaining step in a handoff.
 - **Unfinished.** Keep the ticket open. Commit a coherent, independently verified part when it can be isolated and verified as committed. Leave experimental or inseparable changes in the current worktree. Save a local handoff even if there is already a partial commit.
 - **Discussion or research.** Document an agreed project decision in its established location. Save outstanding questions and the next investigation step locally if work will continue. A completed discussion can end with a summary alone.
+
+## Push at closeout
+
+After committing, or if the delivery branch already has unpublished commits, push all its unpublished commits during closeout. Follow the project policy and the user's instructions. Use the project's designated delivery branch or the configured Git push destination. For a named branch with no configured destination and exactly one remote, push to the same branch name there and set its upstream.
+
+Use a regular fast-forward push for the delivery branch and verify that the remote branch contains the intended commit. Push before closing the ticket. If there is no clear destination, report where the commits are saved locally. If a required push fails, keep the ticket open and record the pending push in the local handoff.
 
 ## Local handoff
 
