@@ -1,6 +1,6 @@
 ---
 name: file-edit
-description: "Safe editing of the user's files, especially on a linked computer via stage/commit: fresh copies, byte-exact patches (CP1251/CRLF), unique commit paths, post-write verification."
+description: "Safe editing of the user's files, especially on a linked computer via stage/commit: fresh copies, byte-exact patches (CP1251/CRLF), unique commit paths, post-write verification. Also the line-ending check before a commit and when accepting a subagent's diff."
 ---
 
 # file-edit
@@ -66,7 +66,7 @@ print('ok', dst)
 
 Шаблоны с не-ASCII текстом (кириллица в CP1251) в SPEC писать нельзя — latin-1 их не совпадёт. Подбирай якорь из ASCII-части строки.
 
-Запускай с `python3 -I`, сам скрипт держи в scratchpad, а не рядом с файлами пользователя.
+Запускай с `python3 -I`, сам скрипт держи в scratchpad, а не рядом с файлами пользователя. На Windows в Git Bash `python`/`python3` может оказаться заглушкой Microsoft Store — запускай `uv run python -I` или `py -3 -I`.
 
 ### 4. Записать
 - `device_commit_files` со `stagedPath` из новой уникальной папки и `expectedMtimeMs` из **последнего** stage этого файла.
@@ -77,6 +77,13 @@ print('ok', dst)
 - После каждой записи через мост заново прочитай записанный файл через `device_stage_files` и сравни его байты с подготовленной версией (`cmp`). Равный размер возможен и у старого содержимого.
 - При расхождении установи, какую версию вернул мост. Перед повторной записью сверь свежую копию и mtime, сохрани параллельные правки и снова проверь результат.
 - Только после совпадения пиши пользователю «внёс». Если проверить не удалось — так и скажи.
+
+## Перед коммитом и при приёмке чужой работы
+В Git-репозитории проверь концы строк каждого изменённого файла — своих правок и диффа, полученного от субагента:
+- Сравни `git diff --stat` с `git diff --stat --ignore-cr-at-eol`. Если числа расходятся, в диффе есть смена концов строк.
+- Сравни `git ls-files --eol -- <файлы>` до и после правки: `i/` и `w/` каждого файла должны остаться прежними.
+- Смену концов строк, о которой не просили, верни до коммита.
+- Если `.gitattributes` не закрепляет `eol` для изменяемых путей, сообщи об этом как о находке и предложи закрепление по путям.
 
 ## Проверка смысла правок без полной сборки
 - Если проект нельзя собрать в облаке, проверь что можно: синтаксис на заглушках хостовым компилятором, ассемблер/размеры структур через `clang --target=...`.

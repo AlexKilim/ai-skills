@@ -11,4 +11,6 @@ When adding or changing screens or controls, apply [gui-development](../gui-deve
 
 For live measurements, distinguish zero, missing, stale and last measured values. Derive the freshness limit from the relevant data stream; unrelated traffic cannot refresh it. Keep command acceptance distinct from confirmation by fresh equipment state. On reconnect, clear pending actions and activity baselines. Verify the states relevant to the change, including loss and recovery of data, using an offscreen interaction test where practical.
 
+Verify visible changes with the application's built-in dump mode. `--dump <dir>` runs offscreen, grabs the named windows with `QWidget::grab`, writes plot data as text and exits. `--settings <ini>` reads `QSettings` in `IniFormat` from that file instead of the registry. Ship the offscreen platform plugin with the bundle. Compare before and after dumps made from the same inputs and settings with the project's comparison script. If the mode is missing, propose adding it to the application rather than writing a one-off screenshot driver.
+
 Use the existing project's preferences when extending a screen. A candidate for changing the shared library or these instructions goes through user confirmation before editing or publication.
