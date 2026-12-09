@@ -56,5 +56,6 @@ ai-skills/
 ## Добавление нового навыка
 
 1. Создайте папку `<skill-name>/` с файлом `SKILL.md`.
-2. Соберите архив и положите его в `dist/`.
+2. Добавьте путь навыка в `skills` файла `.claude-plugin/marketplace.json`.
 3. Добавьте строку в таблицу выше.
+4. Пересоберите архивы: `python scripts/build_dist.py`. Перед коммитом `python scripts/build_dist.py --check` сообщает об архивах, отличающихся от исходников.

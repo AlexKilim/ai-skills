@@ -24,7 +24,7 @@ When reviewing, group findings by severity, and for each finding give: location 
 ### Critical (UB / leaks / correctness)
 1. `parse()` line 12 — `buf.size() - 1` underflows when `buf` is empty.
    ```cpp
-   for (decltype(buf.size()) i{ 1 }; i < buf.size(); ++i) {
+   for (int i{ 1 }; i < std::ssize(buf); ++i) {
        compare(buf[i - 1], buf[i]);
    }
    ```
@@ -53,7 +53,7 @@ Finish with the full corrected version of the code when it is short enough to be
 
 **Numeric types**
 - Prefer plain signed `int` for arithmetic, counters, and indices. Don't reach for `std::ptrdiff_t`, `std::int32_t`, `ssize_t` without a concrete reason (wire formats, hardware registers, large sizes).
-- Avoid `unsigned` in loops and ordinary arithmetic — wraparound and signed/unsigned comparison bugs. Use unsigned only for bit masks or when modular arithmetic is the spec. When a container size is needed as a signed value, use `std::ssize(c)` (C++20).
+- Avoid `unsigned` in loops and ordinary arithmetic — wraparound and signed/unsigned comparison bugs. Use unsigned only for bit masks or when modular arithmetic is the spec. When a container size is needed as a signed value, use `std::ssize(c)` in C++20. In C++17, convert once with `static_cast<int>(c.size())` when the size fits in `int`.
 
 **Strings**
 - Read-only string parameters take `std::string_view`, not `const std::string&`, to avoid allocations when callers pass literals or substrings. Mind lifetime: don't store a `string_view` member that outlives its source; store `std::string` instead.
