@@ -25,9 +25,11 @@ Create `integration/<slug>` from the up-to-date default branch. Commit the gloss
 
 ## 3. Tickets
 
-Publish the spec as a parent issue and split it into child issues following the tracker doc: vertical slices with acceptance checklists, dependencies as `Blocked by: #N`. Label children an agent can do `ready-for-agent`; firmware, hardware and manual steps get `ready-for-human`. List every child in the parent.
+Draft the breakdown as vertical slices and show it to the user as a numbered list: title, blocked by, what the ticket delivers, and the label it will get. Children an agent can do get `ready-for-agent`; firmware, hardware and manual steps get `ready-for-human`. Ask whether the granularity is right, whether each blocker genuinely gates its ticket, and whether any ticket should be merged or split. Revise until the user approves.
 
-**Done:** every child is read back from the tracker with its label and blocker line, and the parent lists them all.
+Then publish the spec as a parent issue and the approved children as child issues following the tracker doc, with acceptance checklists and dependencies as `Blocked by: #N`. List every child in the parent.
+
+**Done:** the user approved the breakdown, every child is read back from the tracker with its label and blocker line, and the parent lists them all.
 
 ## 4. Implementation
 
