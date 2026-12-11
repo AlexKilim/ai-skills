@@ -9,7 +9,7 @@
       "name": "alexkilim-skills",
       "source": "./",
       "strict": false,
-      "description": "Навыки: file-edit (безопасная правка файлов), modern-cpp-style (стиль Modern C++), gitea (трекер задач), gui-development и qt-widgets-development (интерфейсы), skill-maintenance (сопровождение навыков), close-session (завершение сессии) и feature-delivery (поставка функции через субагентов).",
+      "description": "Навыки: file-edit (безопасная правка файлов), modern-cpp-style (стиль Modern C++), gitea (трекер задач), gui-development и qt-widgets-development (интерфейсы), skill-maintenance (сопровождение навыков), close-session (завершение сессии) и feature-delivery (проверка и поставка поверх цепочки Покока).",
       "skills": ["./file-edit", "./modern-cpp-style", "./gitea", "./gui-development", "./qt-widgets-development", "./skill-maintenance", "./close-session", "./feature-delivery"]
     }
   ]

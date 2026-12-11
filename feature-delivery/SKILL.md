@@ -1,64 +1,56 @@
 ---
 name: feature-delivery
-description: "Carry a feature from a settled design interview to merged, closed tickets: integration branch, spec and tracker tickets, implementation in background subagents, review, delivery. Use after grill-me, grill-with-docs or grilling reaches shared understanding, or when asked to implement ready tickets."
+description: "The project layer around Matt Pocock's spec flow (/grill-with-docs, /to-spec, /to-tickets, /implement-spec): naming the next command, choosing implementer models, reviewing each ticket's hand-back for manual testing, and delivering the integration branch to the default branch on the user's approval. Use when a grill session reaches shared understanding, while /implement-spec or /implement runs, and when the user approves delivery."
 ---
 
 # Feature delivery
 
-The main session orchestrates and reviews; background subagents implement. Keep the main session's context small: it holds the decisions, the ticket list and each hand-back, not the implementation.
+The flow is Matt Pocock's user-invoked commands, used as published so their updates arrive on their own. This skill adds only what they leave to the project. The user types each command; the user is the gate between stages.
 
-Take project specifics from the root AGENTS.md or CLAUDE.md and docs/agents/: the tracker doc and triage labels, the spec folder, glossary and ADR locations, coding standards, and the test, build and smoke commands. Use the `gitea` skill (or the project's tracker skill) for every tracker call. Write commit and merge messages to a file and pass it with `git commit -F <file>` / `git merge -F <file>`; Git for Windows' merge does not read `-F -`. End each with the session's commit trailer.
+| Stage | Command |
+|---|---|
+| Interview | `/grill-with-docs` (or `/grill-me`) |
+| Spec | `/to-spec` |
+| Tickets | `/to-tickets` |
+| Build | `/implement-spec` for a whole spec, `/implement` for one ticket |
+| Review and delivery | this skill |
+| Retrospective | `/retro`, only when the user invokes it |
 
-When asked to implement existing ready tickets, start at step 4 on their integration branch, creating it as in step 2 if absent.
+When a stage ends, name the next command to the user in one line.
 
-## 1. Interview
+Project specifics come from the root AGENTS.md or CLAUDE.md and docs/agents/: the tracker, labels, branch names, how work closes, and the test, build and smoke commands. Use the `gitea` skill (or the project's tracker skill) for every tracker call. Write commit and merge messages to a file and pass it with `git commit -F <file>` / `git merge -F <file>`, in your own commands and in every subagent prompt: Git for Windows' merge does not read `-F -`. End each with the session's commit trailer.
 
-Run the interview with `grill-me`, `grill-with-docs` or `grilling`. Write glossary terms and ADRs as they settle (`domain-modeling`). Everything else waits for shared understanding.
+## Implementer models
 
-**Done:** you restated the settled decisions as a list and the user confirmed it.
+When `/implement-spec` or `/implement` dispatches subagents, choose the model per ticket without asking the user.
 
-## 2. Integration branch
+| Model | Tickets |
+|---|---|
+| Opus | Subtle C++ or Qt, cross-language changes, binary format or replay work, verification-heavy tickets, and writing skills or docs that agents read |
+| Sonnet | Routine Python, scripts and documentation edits |
+| Haiku | Not used for code |
 
-Create `integration/<slug>` from the up-to-date default branch. Commit the glossary and ADR changes and the spec, written in the project's spec folder.
+Leave `ready-for-human` and untriaged tickets to the user. Small tweaks the user asks for after a review (a label, a colour) are done inline in the main session.
 
-**Done:** the branch holds those commits and the working tree is clean.
+## Review each hand-back
 
-## 3. Tickets
+After a ticket is merged into the integration branch:
 
-Draft the breakdown as vertical slices and show it to the user as a numbered list: title, blocked by, what the ticket delivers, and the label it will get. Children an agent can do get `ready-for-agent`; firmware, hardware and manual steps get `ready-for-human`. Ask whether the granularity is right, whether each blocker genuinely gates its ticket, and whether any ticket should be merged or split. Revise until the user approves.
+1. Read `git diff --ignore-cr-at-eol <before>..<merge>` and run `git ls-files --eol` on the touched files: line endings match their previous state.
+2. Rerun the project's tests and build yourself. For a visible UI change, take a screenshot.
+3. Send defects back to the implementer or fix small ones inline, then repeat this review.
+4. Resolve the ticket the way the tracker doc says (by default a `## Результат` section with the merge commit and checks run).
+5. Give the user the artifact to test, such as the executable path, with the deviations and doubts from the report.
 
-Then publish the spec as a parent issue and the approved children as child issues following the tracker doc, with acceptance checklists and dependencies as `Blocked by: #N`. List every child in the parent.
+**Done:** checks pass, the issue carries its result, and the user has the artifact.
 
-**Done:** the user approved the breakdown, every child is read back from the tracker with its label and blocker line, and the parent lists them all.
-
-## 4. Implementation
-
-Dispatch one background subagent per unblocked `ready-for-agent` ticket, with the prompt and model from [subagent prompt](references/subagent-prompt.md). Run tickets sequentially when one depends on another or they share the working tree; run them in parallel only with worktree isolation. Leave `ready-for-human` and untriaged tickets to the user. While a subagent runs, the main session waits or answers the user. Small tweaks the user asks for after review (a label, a colour) are done inline.
-
-**Done:** every dispatched ticket has a reviewed hand-back (step 5); dispatch dependent tickets as their blockers pass review.
-
-## 5. Review the hand-back
-
-For each hand-back:
-
-1. Confirm the reported merge commit is on the integration branch. Read `git diff --ignore-cr-at-eol <before>..<merge>` and run `git ls-files --eol` on the touched files: line endings match their previous state.
-2. Rerun the project's tests and build yourself.
-3. For a nontrivial diff, run the `code-review` skill against the project's CODING_STANDARDS.md and the ticket. For a visible UI change, take a screenshot.
-4. Send defects back to the same subagent (SendMessage) or fix small ones inline, then repeat this review.
-5. Append the result section the tracker doc defines (`## Результат` by default) to the issue: commit hashes and checks run. The issue stays open.
-6. Give the user the artifact to test, such as the executable path, with the deviations and doubts from the report.
-
-**Done:** checks pass, the issue carries its result section, and the user has the artifact.
-
-## 6. Delivery
+## Delivery
 
 Deliver only on the user's explicit approval of this delivery; approval of an earlier merge does not carry over.
 
 1. Merge the integration branch into the default branch with `--no-ff`; the message lists `Closes #N` for each delivered issue.
 2. Push, then `git fetch` and `git merge-base --is-ancestor <merge> <remote>/<default>`.
-3. Delete the merged local branches with `git branch -d`.
+3. Delete the merged local branches with `git branch -d` and the implementers' worktrees.
 4. Close the delivered issues and the parent when all its children are closed. Rewrite tracker links from the integration branch to the default branch (`gitea_api.py replace-text`).
 
-**Done:** the remote default branch contains the merge, the issues read back closed with rewritten links, and no merged local branches remain.
-
-A retrospective (`retro`) follows only when the user invokes it.
+**Done:** the remote default branch contains the merge, the issues read back closed with rewritten links, and no merged local branches or worktrees remain.
