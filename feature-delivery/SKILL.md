@@ -51,6 +51,6 @@ Deliver only on the user's explicit approval of this delivery; approval of an ea
 1. Merge the integration branch into the default branch with `--no-ff`; the message lists `Closes #N` for each delivered issue.
 2. Push, then `git fetch` and `git merge-base --is-ancestor <merge> <remote>/<default>`.
 3. Delete the merged local branches with `git branch -d` and the implementers' worktrees.
-4. Close the delivered issues and the parent when all its children are closed. Rewrite tracker links from the integration branch to the default branch (`gitea_api.py replace-text`).
+4. Close any delivered issue still open, and the parent when all its children are closed. Rewrite tracker links from the integration branch to the default branch (`gitea_api.py replace-text`).
 
 **Done:** the remote default branch contains the merge, the issues read back closed with rewritten links, and no merged local branches or worktrees remain.
