@@ -1,6 +1,6 @@
 ---
 name: feature-delivery
-description: "The project layer around Matt Pocock's spec flow (/grill-with-docs, /to-spec, /to-tickets, /implement-spec): naming the next command, choosing implementer models, reviewing each ticket's hand-back for manual testing, and delivering the integration branch to the default branch on the user's approval. Use when a grill session reaches shared understanding, while /implement-spec or /implement runs, and when the user approves delivery."
+description: "The project layer around Matt Pocock's spec flow (/grill-with-docs, /to-spec, /to-tickets, /implement-spec): naming the next command, choosing implementer models, reviewing each ticket's hand-back for manual testing, and delivering a branch to the default branch on the user's approval: the integration branch, or any other branch, also outside the spec flow. Use when a grill session reaches shared understanding, while /implement-spec or /implement runs, and when the user approves a merge into the default branch."
 ---
 
 # Feature delivery
@@ -46,11 +46,11 @@ After a ticket is merged into the integration branch:
 
 ## Delivery
 
-Deliver only on the user's explicit approval of this delivery; approval of an earlier merge does not carry over.
+Deliver only on the user's explicit approval of this delivery; approval of an earlier merge does not carry over. These steps apply to every branch merged into the default branch, also a small one outside the spec flow; without issues, skip the tracker parts.
 
-1. Merge the integration branch into the default branch with `--no-ff`; the message lists `Closes #N` for each delivered issue.
+1. Merge the branch into the default branch with `--no-ff`; the message lists `Closes #N` for each delivered issue.
 2. Push, then `git fetch` and `git merge-base --is-ancestor <merge> <remote>/<default>`.
-3. Delete the merged local branches with `git branch -d` and the implementers' worktrees.
+3. Delete the merged local branches with `git branch -d` and the implementers' worktrees without asking, right after the merge even if the push waits: the default branch holds their commits.
 4. Close any delivered issue still open, and the parent when all its children are closed. Rewrite tracker links from the integration branch to the default branch (`gitea_api.py replace-text`).
 
 **Done:** the remote default branch contains the merge, the issues read back closed with rewritten links, and no merged local branches or worktrees remain.
