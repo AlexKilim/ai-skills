@@ -15,6 +15,10 @@ A timeout during a write means the result is unknown: inspect before repeating i
   create --title T --body-file F [--label NAME ...]
   patch N [--title T] [--body-file F] [--state open|closed]
   comment N --body-file F
+  append N --body-file F [--state open|closed]
+                                           add the file's text to the end of the body after one
+                                           blank line (e.g. a ## Result section), optionally
+                                           changing the state in the same call
   add-label N NAME
   close N
   replace-text N OLD NEW                   replace every OLD in the body, e.g. branch links
@@ -228,6 +232,21 @@ def run(api: Gitea, args: argparse.Namespace):
         if not same_text(comment.get("body"), body):
             raise VerifyError(f"comment {created['id']} read-back differs")
         return {"issue": args.number, "comment_id": comment["id"], "html_url": comment.get("html_url")}
+    if args.command == "append":
+        addition = read_body(args.body_file).strip("\n")
+        if not addition.strip():
+            raise ApiError("append: the file is empty, nothing changed")
+        current = (api.issue(args.number).get("body") or "").replace("\r\n", "\n").rstrip()
+        new_body = (current + "\n\n" if current else "") + addition + "\n"
+        payload = {"body": new_body}
+        if args.state is not None:
+            payload["state"] = args.state
+        api.call("PATCH", f"/issues/{args.number}", payload)
+        issue = api.issue(args.number)
+        if not (issue.get("body") or "").replace("\r\n", "\n").rstrip().endswith(addition.rstrip()):
+            raise VerifyError(f"issue #{args.number} read-back body does not end with the appended text")
+        verify(issue, state=args.state)
+        return summary(issue)
     if args.command == "add-label":
         api.call("POST", f"/issues/{args.number}/labels", {"labels": api.label_ids([args.name])})
         issue = api.issue(args.number)
@@ -272,6 +291,10 @@ def parser() -> argparse.ArgumentParser:
     comment = sub.add_parser("comment")
     comment.add_argument("number", type=int)
     comment.add_argument("--body-file", required=True)
+    append = sub.add_parser("append")
+    append.add_argument("number", type=int)
+    append.add_argument("--body-file", required=True)
+    append.add_argument("--state", choices=("open", "closed"))
     add_label = sub.add_parser("add-label")
     add_label.add_argument("number", type=int)
     add_label.add_argument("name")

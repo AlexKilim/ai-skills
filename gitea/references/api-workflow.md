@@ -2,7 +2,7 @@
 
 ## Script
 
-`scripts/gitea_api.py` (Python 3.9+, stdlib only) covers the common issue operations: `repo`, `labels`, `get`, `list`, `create`, `patch`, `comment`, `add-label`, `close` and `replace-text` (rewrites a string in the body, such as a branch link after delivery). It takes the target from `--url`/`--repo`, `GITEA_URL`/`GITEA_REPO` or the HTTP origin remote, authenticates with `GITEA_TOKEN` or the saved Git credential without printing it, resolves label names to IDs, reads text as UTF-8 and reads back every write; exit code 2 means the read-back differs. Bodies go in through `--body-file`. Use it in place of ad-hoc requests; the routes and PowerShell notes below cover operations it lacks.
+`scripts/gitea_api.py` (Python 3.9+, stdlib only) covers the common issue operations: `repo`, `labels`, `get`, `list`, `create`, `patch`, `comment`, `append` (adds a section such as `## Result` to the end of the body after one blank line, with optional `--state closed` in the same call, then checks the body ends with it), `add-label`, `close` and `replace-text` (rewrites a string in the body, such as a branch link after delivery). It takes the target from `--url`/`--repo`, `GITEA_URL`/`GITEA_REPO` or the HTTP origin remote, authenticates with `GITEA_TOKEN` or the saved Git credential without printing it, resolves label names to IDs, reads text as UTF-8 and reads back every write; exit code 2 means the read-back differs. Bodies go in through `--body-file`. Use it in place of ad-hoc requests; the routes and PowerShell notes below cover operations it lacks.
 
 ## API reference
 
