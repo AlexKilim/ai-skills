@@ -30,9 +30,13 @@ When `/implement-spec` or `/implement` dispatches subagents, choose the model pe
 | Sonnet | Routine Python, scripts and documentation edits |
 | Haiku | Not used for code |
 
+Every implementer prompt names the integration branch and its current tip commit, and tells the implementer to reset its worktree onto that tip before any work: an isolated worktree can start from the default branch.
+
 Leave `ready-for-human` and untriaged tickets to the user. Small tweaks the user asks for after a review (a label, a colour) are done inline in the main session.
 
 ## Review each hand-back
+
+Before merging a ticket, run `git merge-base --is-ancestor <integration tip named in its prompt> <ticket branch>`. If it fails, the ticket was built on another base: send it back to be reset onto the integration branch instead of merging it.
 
 After a ticket is merged into the integration branch:
 
