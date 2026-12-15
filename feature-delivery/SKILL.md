@@ -26,9 +26,11 @@ When `/implement-spec` or `/implement` dispatches subagents, choose the model pe
 
 | Model | Tickets |
 |---|---|
-| Opus | Subtle C++ or Qt, cross-language changes, binary format or replay work, verification-heavy tickets, and writing skills or docs that agents read |
-| Sonnet | Routine Python, scripts and documentation edits |
+| Opus | Binary format or replay work, complex firmware C++ (algorithm, timing or concurrency changes), writing skills or docs that agents read, and every review: the hand-back review in the main session and the `code-review` subagents |
+| Sonnet | Everything else: Python, Qt Widgets, cross-language tickets, routine firmware C++, scripts and documentation |
 | Haiku | Not used for code |
+
+If a Sonnet implementer's hand-back fails review twice, rerun the ticket on Opus.
 
 Every implementer prompt names the integration branch and its current tip commit, and tells the implementer to reset its worktree onto that tip before any work: an isolated worktree can start from the default branch.
 
