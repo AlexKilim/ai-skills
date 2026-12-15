@@ -30,7 +30,7 @@ When `/implement-spec` or `/implement` dispatches subagents, choose the model pe
 | Sonnet | Everything else: Python, Qt Widgets, cross-language tickets, routine firmware C++, scripts and documentation |
 | Haiku | Read-only subagents: the exploration notes of `/implement-spec` step 2, codebase search, and summaries of logs or test output. Never for writing or reviewing code |
 
-If a Sonnet implementer's hand-back fails review twice, rerun the ticket on Opus.
+If a Sonnet implementer's hand-back fails review, send it back with effort `high`; if it fails again, rerun the ticket on Opus.
 
 Every implementer prompt names the integration branch and its current tip commit, and tells the implementer to reset its worktree onto that tip before any work: an isolated worktree can start from the default branch.
 
