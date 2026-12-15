@@ -28,7 +28,7 @@ When `/implement-spec` or `/implement` dispatches subagents, choose the model pe
 |---|---|
 | Opus | Binary format or replay work, complex firmware C++ (algorithm, timing or concurrency changes), writing skills or docs that agents read, and every review: the hand-back review in the main session and the `code-review` subagents |
 | Sonnet | Everything else: Python, Qt Widgets, cross-language tickets, routine firmware C++, scripts and documentation |
-| Haiku | Not used for code |
+| Haiku | Read-only subagents: the exploration notes of `/implement-spec` step 2, codebase search, and summaries of logs or test output. Never for writing or reviewing code |
 
 If a Sonnet implementer's hand-back fails review twice, rerun the ticket on Opus.
 
