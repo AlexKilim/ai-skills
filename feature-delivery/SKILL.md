@@ -1,6 +1,6 @@
 ---
 name: feature-delivery
-description: "The project layer around Matt Pocock's spec flow (/grill-with-docs, /to-spec, /to-tickets, /implement-spec): naming the next command, choosing implementer models, reviewing each ticket's hand-back for manual testing, and delivering a branch to the default branch on the user's approval: the integration branch, or any other branch, also outside the spec flow. Use when a grill session reaches shared understanding, while /implement-spec or /implement runs, and when the user approves a merge into the default branch."
+description: "The project layer around Matt Pocock's spec flow (/grill-with-docs, /to-spec, /to-tickets, /implement-spec): naming the next command, laying out extension points when tickets are split, choosing implementer models, reviewing each ticket's hand-back for manual testing, and delivering a branch to the default branch on the user's approval: the integration branch, or any other branch, also outside the spec flow. Use when a grill session reaches shared understanding, while /to-tickets, /implement-spec or /implement runs, and when the user approves a merge into the default branch."
 ---
 
 # Feature delivery
@@ -35,6 +35,15 @@ If a Sonnet implementer's hand-back fails review, send it back with effort `high
 Every implementer prompt names the integration branch and its current tip commit, and tells the implementer to reset its worktree onto that tip before any work: an isolated worktree can start from the default branch. The prompt asks the report to map every acceptance item to the test or check that covers it.
 
 Leave `ready-for-human` and untriaged tickets to the user. Small tweaks the user asks for after a review (a label, a colour) are done inline in the main session.
+
+## Extension points
+
+An extension point is the shared place later tickets plug new kinds into: a registry, a dispatch table, an enum with its switch, a list of pages.
+
+- When `/to-tickets` splits a spec, the skeleton ticket builds every extension point in the shape all the kinds need (what each kind takes in, returns and shows), so each later ticket only adds its own entry. Each ticket names the extension points it touches.
+- When `/implement-spec` dispatches the frontier, tickets that touch one extension point run one after another, in ticket order; tickets on disjoint extension points run in parallel.
+
+**Done:** every kind a later ticket adds fits the skeleton's extension points without changing them, and no two parallel implementers edit the same extension point.
 
 ## Review each hand-back
 
