@@ -32,7 +32,7 @@ When `/implement-spec` or `/implement` dispatches subagents, choose the model pe
 
 If a Sonnet implementer's hand-back fails review, send it back with effort `high`; if it fails again, rerun the ticket on Opus.
 
-Every implementer prompt names the integration branch and its current tip commit, and tells the implementer to reset its worktree onto that tip before any work: an isolated worktree can start from the default branch.
+Every implementer prompt names the integration branch and its current tip commit, and tells the implementer to reset its worktree onto that tip before any work: an isolated worktree can start from the default branch. The prompt asks the report to map every acceptance item to the test or check that covers it.
 
 Leave `ready-for-human` and untriaged tickets to the user. Small tweaks the user asks for after a review (a label, a colour) are done inline in the main session.
 
