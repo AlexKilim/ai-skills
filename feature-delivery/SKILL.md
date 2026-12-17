@@ -1,6 +1,6 @@
 ---
 name: feature-delivery
-description: "The project layer around Matt Pocock's spec flow (/grill-with-docs, /to-spec, /to-tickets, /implement-spec): naming the next command, laying out extension points when tickets are split, choosing implementer models, reviewing each ticket's hand-back for manual testing, and delivering a branch to the default branch on the user's approval: the integration branch, or any other branch, also outside the spec flow. Use when a grill session reaches shared understanding, while /to-tickets, /implement-spec or /implement runs, and when the user approves a merge into the default branch."
+description: "The project layer around Matt Pocock's spec flow (/grill-with-docs, /to-spec, /to-tickets, /implement-spec): naming the next command, laying out extension points when tickets are split, choosing implementer models, reviewing each ticket's hand-back for manual testing, carrying out /retro items, and delivering a branch to the default branch on the user's approval: the integration branch, or any other branch, also outside the spec flow. Use when a grill session reaches shared understanding, while /to-tickets, /implement-spec or /implement runs, when /retro runs at the end of a session, and when the user approves a merge into the default branch."
 ---
 
 # Feature delivery
@@ -14,7 +14,7 @@ The flow is Matt Pocock's user-invoked commands, used as published so their upda
 | Tickets | `/to-tickets` |
 | Build | `/implement-spec` for a whole spec, `/implement` for one ticket |
 | Review and delivery | this skill |
-| Retrospective | `/retro`, only when the user invokes it |
+| Retrospective | `/retro`, only when the user invokes it; its items are carried out as below |
 
 When a stage ends, name the next command to the user in one line.
 
@@ -58,6 +58,14 @@ After a ticket is merged into the integration branch:
 5. Give the user the artifact to test, such as the executable path, with the deviations and doubts from the report.
 
 **Done:** checks pass, the issue carries its result, and the user has the artifact.
+
+## Retrospective items
+
+When the user runs `/retro` at the end of a session, that session ends with the list of retro items: for each, what changes and in which file or skill. The items are carried out in a new session; offer the `close-session` handoff to carry the list there.
+
+In the new session each item is one subagent with its own context, dispatched like a ticket: its model from the implementer table, a prompt that names the base tip, and its own `retro/<topic>` branch. The main session dispatches, reviews each hand-back as above, and delivers each branch on approval.
+
+**Done:** every item came back from its own subagent and passed review.
 
 ## Delivery
 
