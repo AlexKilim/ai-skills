@@ -6,6 +6,9 @@ by --token-env), else `git credential fill` for the web origin with prompting di
 Secrets are never printed.
 
 Commands print compact JSON. Writes are read back and checked; a mismatch exits with 2.
+Every HTTP request and every `git` helper call has a timeout: 30 s by default, set with
+--timeout SECONDS or GITEA_TIMEOUT; no external `timeout` wrapper is needed. A timeout exits
+with 1 and one `error:` line naming the operation, URL and limit.
 A timeout during a write means the result is unknown: inspect before repeating it.
 
   repo                                     repository identity, has_issues, permissions
@@ -31,6 +34,7 @@ import argparse
 import base64
 import json
 import os
+import socket
 import subprocess
 import sys
 import urllib.error
@@ -50,9 +54,14 @@ class VerifyError(Exception):
 
 
 def git_output(args: list[str], stdin: str | None = None, env: dict[str, str] | None = None) -> str:
-    result = subprocess.run(
-        ["git", *args], input=stdin, capture_output=True, text=True, encoding="utf-8", env=env
-    )
+    try:
+        result = subprocess.run(
+            ["git", *args], input=stdin, capture_output=True, text=True, encoding="utf-8", env=env,
+            timeout=TIMEOUT,
+        )
+    except subprocess.TimeoutExpired:
+        print(f"note: `git {args[0]}` timed out after {TIMEOUT:g} s, ignored", file=sys.stderr)
+        return ""
     return result.stdout if result.returncode == 0 else ""
 
 
@@ -114,8 +123,11 @@ class Gitea:
         except urllib.error.HTTPError as error:
             detail = " ".join(error.read().decode("utf-8", "replace").split())[:300]
             raise ApiError(f"{method} {path or '/'}: HTTP {error.code} {detail}") from None
-        except (urllib.error.URLError, TimeoutError) as error:
+        except OSError as error:  # URLError and socket.timeout (not TimeoutError before 3.10)
+            reason = getattr(error, "reason", error)
             state = "result unknown, inspect before repeating" if method != "GET" else "failed"
+            if isinstance(reason, (TimeoutError, socket.timeout)):
+                raise ApiError(f"{method} {url}: timed out after {TIMEOUT:g} s ({state})") from None
             raise ApiError(f"{method} {path or '/'}: {state}: {error}") from None
         return json.loads(body) if body.strip() else None
 
@@ -269,6 +281,8 @@ def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     root.add_argument("--url", default=os.environ.get("GITEA_URL"), help="web base, e.g. http://host:3000")
     root.add_argument("--repo", default=os.environ.get("GITEA_REPO"), help="owner/repo")
+    root.add_argument("--timeout", type=float, metavar="SECONDS", default=None,
+                      help="per-request timeout, default GITEA_TIMEOUT or 30")
     root.add_argument("--token-env", default="GITEA_TOKEN", help="variable holding an access token")
     sub = root.add_subparsers(dest="command", required=True)
     sub.add_parser("repo")
@@ -311,6 +325,15 @@ def main() -> int:
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
     args = parser().parse_args()
+    global TIMEOUT
+    try:
+        TIMEOUT = args.timeout if args.timeout is not None else float(os.environ.get("GITEA_TIMEOUT", TIMEOUT))
+    except ValueError:
+        print("error: GITEA_TIMEOUT must be a number of seconds", file=sys.stderr)
+        return 1
+    if TIMEOUT <= 0:
+        print("error: the timeout must be positive", file=sys.stderr)
+        return 1
     web_base, repo = args.url, args.repo
     if not web_base or not repo:
         origin_base, origin_repo = origin_target()
