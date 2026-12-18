@@ -36,6 +36,10 @@ Every implementer prompt names the integration branch and its current tip commit
 
 Leave `ready-for-human` and untriaged tickets to the user. Small tweaks the user asks for after a review (a label, a colour) are done inline in the main session.
 
+**Split by model.** When `/to-tickets` splits a spec, let the implementer table shape the tickets. If one ticket mixes work the table gives to different models, such as a binary format change together with reader updates, renames and a converter, split it so the Opus part is as small as its own tests allow and the rest goes to Sonnet. Such stages may share the integration branch and turn it fully green only at the last one; each stage's ticket says what is still red after it. Keep a ticket whole when all of it is one model's work, or when a part could not be checked on its own. Every ticket names its implementer model.
+
+**Done:** every ticket names its model, and no Opus ticket carries work that the table gives to Sonnet and that could be checked on its own.
+
 ## Extension points
 
 An extension point is the shared place later tickets plug new kinds into: a registry, a dispatch table, an enum with its switch, a list of pages.
