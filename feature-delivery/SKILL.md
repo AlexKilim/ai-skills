@@ -57,7 +57,7 @@ Before merging a ticket, run `git merge-base --is-ancestor <integration tip name
 
 After a ticket is merged into the integration branch:
 
-1. Read `git diff --ignore-cr-at-eol <before>..<merge>` and run `git ls-files --eol` on the touched files: line endings match their previous state.
+1. Read `git diff --ignore-cr-at-eol <before>..<merge>`. Line endings belong to the project's hook (pre-commit or equivalent); if the project has none, keep it for `/retro` as an item: add the hook.
 2. Rerun the project's tests and build yourself. For a visible UI change, take a screenshot.
 3. Send defects back to the implementer or fix small ones inline, then repeat this review.
 4. Resolve the ticket the way the tracker doc says (by default a `## Результат` section with the merge commit and checks run).
