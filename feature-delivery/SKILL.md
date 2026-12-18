@@ -26,8 +26,8 @@ When `/implement-spec` or `/implement` dispatches subagents, choose the model pe
 
 | Tier | Claude | Tickets |
 |---|---|---|
-| Strong | Opus | Changes to a binary record layout and its readers, complex firmware C++ (algorithm, timing or concurrency changes), writing skills or docs that agents read, and the hand-back review in the main session |
-| Standard | Sonnet | Everything else: replay and analyzer changes that keep the format, Python, Qt Widgets, viewer pages, cross-language tickets, routine firmware C++, scripts, documentation, the `code-review` subagents and fixes of their findings |
+| Strong | Opus | Changes to a binary record layout and its readers, complex firmware C++ (algorithm, timing or concurrency changes), writing skills or docs that agents read, and every review: the hand-back review in the main session and the `code-review` subagents |
+| Standard | Sonnet | Everything else: replay and analyzer changes that keep the format, Python, Qt Widgets, viewer pages, cross-language tickets, routine firmware C++, scripts, documentation, and fixes of the `code-review` findings |
 | Light | Haiku | Read-only subagents: the exploration notes of `/implement-spec` step 2, codebase search, and summaries of logs or test output. Never for writing or reviewing code |
 
 When a ticket could fit either tier, choose Standard: the escalation below catches the cases it cannot handle.
