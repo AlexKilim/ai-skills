@@ -22,19 +22,23 @@ Project specifics come from the root AGENTS.md or CLAUDE.md and docs/agents/: th
 
 ## Implementer models
 
-When `/implement-spec` or `/implement` dispatches subagents, choose the model per ticket without asking the user.
+When `/implement-spec` or `/implement` dispatches subagents, choose the model per ticket without asking the user. Choose by tier; the Claude column names the model for each tier in Claude Code. On another agent platform, map the tiers to its strongest model, its default model and its cheapest model.
 
-| Model | Tickets |
-|---|---|
-| Opus | Binary format or replay work, complex firmware C++ (algorithm, timing or concurrency changes), writing skills or docs that agents read, and every review: the hand-back review in the main session and the `code-review` subagents |
-| Sonnet | Everything else: Python, Qt Widgets, cross-language tickets, routine firmware C++, scripts and documentation |
-| Haiku | Read-only subagents: the exploration notes of `/implement-spec` step 2, codebase search, and summaries of logs or test output. Never for writing or reviewing code |
+| Tier | Claude | Tickets |
+|---|---|---|
+| Strong | Opus | Binary format or replay work, complex firmware C++ (algorithm, timing or concurrency changes), writing skills or docs that agents read, and every review: the hand-back review in the main session and the `code-review` subagents |
+| Standard | Sonnet | Everything else: Python, Qt Widgets, cross-language tickets, routine firmware C++, scripts and documentation |
+| Light | Haiku | Read-only subagents: the exploration notes of `/implement-spec` step 2, codebase search, and summaries of logs or test output. Never for writing or reviewing code |
 
-If a Sonnet implementer's hand-back fails review, send it back with effort `high`; if it fails again, rerun the ticket on Opus.
+If a standard-tier implementer's hand-back fails review, send it back with higher reasoning effort (`high` in Claude Code); if it fails again, rerun the ticket on the strong tier.
 
 Every implementer prompt names the integration branch and its current tip commit, and tells the implementer to reset its worktree onto that tip before any work: an isolated worktree can start from the default branch. The prompt asks the report to map every acceptance item to the test or check that covers it.
 
 Leave `ready-for-human` and untriaged tickets to the user. Small tweaks the user asks for after a review (a label, a colour) are done inline in the main session.
+
+**Split by tier.** When `/to-tickets` splits a spec, let the tier table shape the tickets. If one ticket mixes work of different tiers, such as a binary format change together with reader updates, renames and a converter, split it so the strong-tier part is as small as its own tests allow and the rest goes to the standard tier. Such stages may share the integration branch and turn it fully green only at the last one; each stage's ticket says what is still red after it. Keep a ticket whole when all of it is one tier's work, or when a part could not be checked on its own. Every ticket names its implementer model.
+
+**Done:** every ticket names its model, and no strong-tier ticket carries standard-tier work that could be checked on its own.
 
 ## Extension points
 
@@ -63,7 +67,7 @@ After a ticket is merged into the integration branch:
 
 When the user runs `/retro` at the end of a session, that session ends with the list of retro items: for each, what changes and in which file or skill. The items are carried out in a new session; offer the `close-session` handoff to carry the list there.
 
-In the new session each item is one subagent with its own context, dispatched like a ticket: its model from the implementer table, a prompt that names the base tip, and its own `retro/<topic>` branch. The main session dispatches, reviews each hand-back as above, and delivers each branch on approval.
+In the new session each item is one subagent with its own context, dispatched like a ticket: its model from the tier table, a prompt that names the base tip, and its own `retro/<topic>` branch. The main session dispatches, reviews each hand-back as above, and delivers each branch on approval.
 
 **Done:** every item came back from its own subagent and passed review.
 
