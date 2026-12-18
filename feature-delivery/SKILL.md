@@ -34,7 +34,7 @@ When a ticket could fit either tier, choose Standard: the escalation below catch
 
 If a standard-tier implementer's hand-back fails review, send it back with higher reasoning effort (`high` in Claude Code); if it fails again, rerun the ticket on the strong tier.
 
-Every implementer prompt names the integration branch and its current tip commit, and tells the implementer to reset its worktree onto that tip before any work: an isolated worktree can start from the default branch. The prompt asks the report to map every acceptance item to the test or check that covers it.
+Every implementer prompt names the integration branch and its current tip commit, and tells the implementer to reset its worktree onto that tip before any work: an isolated worktree can start from the default branch. The prompt asks for every check the project's AGENTS.md or CLAUDE.md names, whatever files the change touches: tests also read docs, READMEs and configs, so do not drop a check because the change looks unrelated to it. The prompt asks the report to map every acceptance item to the test or check that covers it.
 
 Leave `ready-for-human` and untriaged tickets to the user. Small tweaks the user asks for after a review (a label, a colour) are done inline in the main session.
 
