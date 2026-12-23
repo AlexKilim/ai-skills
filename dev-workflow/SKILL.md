@@ -1,9 +1,9 @@
 ---
-name: feature-delivery
-description: "Project layer around Matt Pocock's spec flow: next command, ticket splitting, implementer models, hand-back review, /retro items, delivery to the default branch. Use when a grill session reaches shared understanding, while /to-tickets, /implement-spec, /implement or /retro runs, and when the user approves any merge into the default branch."
+name: dev-workflow
+description: "The user's development workflow around Matt Pocock's spec flow: next command, ticket splitting, implementer models, hand-back review, /retro items, skill changes, delivery to the default branch. Use when the user asks to review or change a skill, when a grill session reaches shared understanding, while /to-tickets, /implement-spec, /implement or /retro runs, and when the user approves any merge into the default branch."
 ---
 
-# Feature delivery
+# Development workflow
 
 The flow is Matt Pocock's user-invoked commands, used as published so their updates arrive on their own. This skill adds only what they leave to the project. The user types each command; the user is the gate between stages.
 
@@ -72,6 +72,17 @@ When the user runs `/retro` at the end of a session, that session ends with the 
 In the new session each item is one subagent with its own context, dispatched like a ticket: its model from the tier table, a prompt that names the base tip, and its own `retro/<topic>` branch. The main session dispatches, reviews each hand-back as above, and delivers each branch on approval.
 
 **Done:** every item came back from its own subagent and passed review.
+
+## Skill changes
+
+These rules apply to every change of a skill, from a `/retro` item or a direct request, on top of `writing-for-agents`.
+
+1. For a conflict, show the two instructions and a case where they require different actions. Propose which one wins and ask the user to settle any ambiguity.
+2. Before editing, ask for confirmation of the proposed changes, and offer GitHub publication in the same question, once per batch.
+3. Edit the skill's source repository, never the installed plugin copy. Check the case that prompted the change and a nearby case the rule must not affect.
+4. After publishing, verify the remote revision, then the installed copy once the plugin has updated. If it has not updated yet, tell the user.
+
+**Done:** both cases give the intended behavior, and the user knows whether the change is published and installed.
 
 ## Delivery
 
