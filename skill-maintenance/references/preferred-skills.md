@@ -7,7 +7,7 @@
 | Код на C++ | [modern-cpp-style](https://github.com/AlexKilim/ai-skills/blob/main/modern-cpp-style/SKILL.md) для написания и ревью. |
 | Правка файлов с чувствительной кодировкой или через связанный компьютер | [file-edit](https://github.com/AlexKilim/ai-skills/blob/main/file-edit/SKILL.md) для сохранения байтов и проверки записи. |
 | Работа с трекером Gitea | [gitea](https://github.com/AlexKilim/ai-skills/blob/main/gitea/SKILL.md) при чтении, обновлении и публикации задач. |
-| Настольный интерфейс на Qt Widgets | [qt-widgets-development](https://github.com/AlexKilim/ai-skills/blob/main/qt-widgets-development/SKILL.md) для компонентов, темы и приборных экранов. `qt-ui-design` при проектировании экранов и навигации. `qt-cmake-project` при изменении целей и сборки Qt. |
+| Настольный интерфейс на Qt Widgets | [qt-widgets-development](https://github.com/AlexKilim/ai-skills/blob/main/qt-widgets-development/SKILL.md) для компонентов, темы и приборных экранов. |
 | Обсуждение архитектуры и фиксация решений | `grill-with-docs` по явному вызову. Он сочетает `grilling` и `domain-modeling`. После интервью назови пользователю следующую команду цепочки Покока: `/to-spec`, затем `/to-tickets` и `/implement-spec` (см. `feature-delivery`). |
 | Реализация согласованной функции или готовых задач | Команды Покока `/to-spec`, `/to-tickets`, `/implement-spec` или `/implement` вызывает пользователь, они обновляются вместе с плагином. [feature-delivery](https://github.com/AlexKilim/ai-skills/blob/main/feature-delivery/SKILL.md) добавляет выбор моделей, проверку каждой задачи и слияние в основную ветку только с одобрения пользователя. |
 | Сложный сбой или регрессия производительности | `diagnosing-bugs`, когда нужно воспроизвести симптом и проверить причину. |

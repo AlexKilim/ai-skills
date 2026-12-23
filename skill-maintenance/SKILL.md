@@ -1,9 +1,9 @@
 ---
 name: skill-maintenance
-description: Review skill instructions in use or during revision. Propose evidence-based updates to skills, preferences and shared components when a practice is outdated, redundant, conflicting or a better fit is available.
+description: Review and revise skills, the preferred skills list and shared components with evidence-based proposals. Use when the user asks to review or change a skill, or when a skill's instruction proved outdated, redundant or conflicting during a task.
 ---
 
-When loading any skill, briefly check the instructions you will use. When revising one, read its full SKILL.md and check affected references. Apply this review to skill-maintenance itself. Ask what decision or failure each questionable instruction affects:
+Read the full SKILL.md of the skill under review and check affected references. Apply this review to skill-maintenance itself. Ask what decision or failure each questionable instruction affects:
 
 - For a possibly outdated requirement, verify the relevant version or workflow. Narrow the rule to the versions that still need it, or propose retiring it when its original constraint is gone.
 - For obvious or repeated advice, identify what an agent would do differently without the sentence. Propose deletion or consolidation when the outcome is the same. Preserve exceptions and project constraints that are easy to miss.

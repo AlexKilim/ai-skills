@@ -1,6 +1,6 @@
 ---
 name: file-edit
-description: "Safe editing of the user's files, especially on a linked computer via stage/commit: fresh copies, byte-exact patches (CP1251/CRLF), unique commit paths, post-write verification. Also the line-ending check before a commit and when accepting a subagent's diff."
+description: "Safe editing of files on a linked computer through the device_* stage/commit tools, and of files in a non-UTF-8 encoding such as CP1251: fresh copies, byte-exact patches, post-write verification. Also the line-ending check in a Git project that has no hook for it."
 ---
 
 # file-edit
@@ -20,7 +20,7 @@ description: "Safe editing of the user's files, especially on a linked computer 
 | Фрагмент не найден / найден не там | Число табов отличалось; неидемпотентный патч, запущенный повторно | Строгое «ровно N вхождений», `cat -A`, всегда патчить от свежей копии |
 | Новая проверка ломает существующие вызовы | Добавил assert на размер и сам же передал больший размер | Новое ограничение → проверить все места вызова против него |
 
-При прямом доступе к файлу (в том числе через `device_bash`) прочитай актуальную версию, внеси локальную правку с сохранением кодировки и переводов строк, перечитай файл и проверь diff. Для записи через мост используй порядок ниже.
+При прямом доступе к файлу (в том числе через `device_bash`) прочитай актуальную версию, внеси локальную правку с сохранением кодировки и переводов строк, перечитай файл и проверь diff. Файл в UTF-8 с CRLF при этом можно править обычным Edit, побайтовый скрипт нужен для других кодировок. Для записи через мост используй порядок ниже.
 
 Правку и коммит в одном вызове оболочки связывай через `&&` или начинай с `set -e`: следующая строка выполняется и после упавшей команды, и коммит уходит без части правки.
 
