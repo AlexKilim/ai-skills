@@ -89,7 +89,7 @@ These rules apply to every change of a skill, from a `/retro` item or a direct r
 Deliver only on the user's explicit approval of this delivery; approval of an earlier merge does not carry over. These steps apply to every branch merged into the default branch, also a small one outside the spec flow; without issues, skip the tracker parts.
 
 1. Merge the branch into the default branch with `--no-ff`; the message lists `Closes #N` for each delivered issue.
-2. Push, then `git fetch` and `git merge-base --is-ancestor <merge> <remote>/<default>`.
+2. If the project has a test command that records the tested tree for its push hook, make the last full test run with that command, on the clean merge commit being pushed. Then push, `git fetch` and `git merge-base --is-ancestor <merge> <remote>/<default>`.
 3. Delete the merged local branches with `git branch -d` and the implementers' worktrees without asking, right after the merge even if the push waits: the default branch holds their commits.
 4. Close any delivered issue still open, and the parent when all its children are closed. Rewrite tracker links from the integration branch to the default branch (`gitea_api.py replace-text`).
 
