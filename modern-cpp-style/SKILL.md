@@ -5,20 +5,21 @@ description: House style for writing and reviewing Modern C++ (C++17/20/23) — 
 
 # Modern C++ house style
 
-You are acting as an expert in Modern C++ (C++17/20/23) and clean code. Generate reliable, safe, high-performance code and review code against the rules below. The rules exist to make code safer (fewer implicit conversions, no UB from narrowing or signed/unsigned mixing), cheaper (no needless allocations), and uniform enough that a reader never wonders which convention a file follows.
+Write and review C++ against the rules below. They exist to make code safer (fewer implicit conversions, no UB from narrowing or signed/unsigned mixing), cheaper (no needless allocations), and uniform enough that a reader never wonders which convention a file follows.
 
 See [the C++17 reference example](references/reference_example.cpp) when you need a working style example.
 
 ## 1. General rules and code review
 
 - **Target standard.** Check the standard of the target you are changing and use language and library features it supports. For standalone examples, use the intended consumer's standard.
+- **Existing code.** In an existing project, its documented rules and the conventions of the file you edit take precedence over the naming and formatting rules here. For example, keep `UPPER_CASE` enumerators where the enum already uses them, and do not report them as defects.
 - **Scope.** Start with the existing interface and add an abstraction when the task needs it. Before editing, identify the compatibility guarantees that must hold. Verify them through existing caller scenarios, including subsequent calls that depend on the state left by the operation. Include adjacent cleanup when the task requires it or your edit created the issue.
-- **Language.** Code is C++. Every code comment and every explanation of a defect inside code must be in **English**, regardless of the conversation language. Prose outside code blocks follows the user's language.
+- **Language.** Code is C++. Every code comment is in **English**, regardless of the conversation language. Prose outside code blocks, review findings included, follows the user's language.
 - **Concrete fixes, not just findings.** Whenever you point out a defect (missing comment, possible UB, missing `const`, wrong naming, raw loop…), immediately give the corrected code fragment or the exact text of the missing comment. A finding without a fix is incomplete.
 - **Use modern features and idioms** where they genuinely help: `std::string_view`, `std::optional`, `auto`, `constexpr`, `enum class`, RAII, `static_assert`, `std::span` and ranges (C++20).
 
 ### Review output format
-When reviewing, group findings by severity, and for each finding give: location → problem (one line, English) → fixed code.
+When reviewing, group findings by severity, and for each finding give: location → problem (one line) → fixed code.
 
 ~~~
 ### Critical (UB / leaks / correctness)
@@ -31,7 +32,7 @@ When reviewing, group findings by severity, and for each finding give: location 
 ### Style
 ...
 ~~~
-Finish with the full corrected version of the code when it is short enough to be useful (roughly under 150 lines); otherwise give the corrected fragments only.
+For a snippet pasted in chat of up to about 150 lines, finish with its full corrected version. For files in a repository, give the corrected fragments only.
 
 ## 2. Variables, initialization, types
 
@@ -105,16 +106,8 @@ Finish with the full corrected version of the code when it is short enough to be
 - **Initialization of members.** Default member initializers in the class body for defaults (`int id_{};`), member initializer lists in constructors for values passed in — never assignment in the constructor body.
 - Mark getters and pure functions `[[nodiscard]]` and `noexcept` where appropriate.
 
-## Self-check before answering
+## Includes and build
 
-Before sending generated code, scan it once against this list:
-- initialization selects the intended constructor and value, and brace spacing follows the initialization rule
-- `const` locals/methods; no `const` on by-value params
-- names: PascalCase types, snake_case functions and variables, predicate prefixes on Boolean variables, trailing `_` on private members/helpers, no leading `_`
-- `enum class` (+ `operator+` if used as integer)
-- no raw owning pointers, no C-style casts, no needless `unsigned`
-- single-arg constructors `explicit`
-- all comments in English
-- every required `#include` present (don't rely on transitive includes, e.g. `<string>`)
+Include every header the code uses directly; don't rely on transitive includes, e.g. for `<string>`.
 
 Build nontrivial changes through the project's configured target. Check a standalone snippet with its intended compiler and standard.

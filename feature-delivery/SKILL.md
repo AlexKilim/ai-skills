@@ -1,6 +1,6 @@
 ---
 name: feature-delivery
-description: "The project layer around Matt Pocock's spec flow (/grill-with-docs, /to-spec, /to-tickets, /implement-spec): naming the next command, laying out extension points when tickets are split, choosing implementer models, reviewing each ticket's hand-back for manual testing, carrying out /retro items, and delivering a branch to the default branch on the user's approval: the integration branch, or any other branch, also outside the spec flow. Use when a grill session reaches shared understanding, while /to-tickets, /implement-spec or /implement runs, when /retro runs at the end of a session, and when the user approves a merge into the default branch."
+description: "Project layer around Matt Pocock's spec flow: next command, ticket splitting, implementer models, hand-back review, /retro items, delivery to the default branch. Use when a grill session reaches shared understanding, while /to-tickets, /implement-spec, /implement or /retro runs, and when the user approves any merge into the default branch."
 ---
 
 # Feature delivery
