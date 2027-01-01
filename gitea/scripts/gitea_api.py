@@ -7,8 +7,9 @@ Secrets are never printed.
 
 Commands print compact JSON. Writes are read back and checked; a mismatch exits with 2.
 Every HTTP request and every `git` helper call has a timeout: 30 s by default, set with
---timeout SECONDS or GITEA_TIMEOUT; no external `timeout` wrapper is needed. A timeout exits
-with 1 and one `error:` line naming the operation, URL and limit.
+--timeout SECONDS (before or after the command) or GITEA_TIMEOUT; no external `timeout`
+wrapper is needed. A timeout exits with 1 and one `error:` line naming the operation, URL
+and limit.
 A timeout during a write means the result is unknown: inspect before repeating it.
 
   repo                                     repository identity, has_issues, permissions
@@ -281,8 +282,8 @@ def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     root.add_argument("--url", default=os.environ.get("GITEA_URL"), help="web base, e.g. http://host:3000")
     root.add_argument("--repo", default=os.environ.get("GITEA_REPO"), help="owner/repo")
-    root.add_argument("--timeout", type=float, metavar="SECONDS", default=None,
-                      help="per-request timeout, default GITEA_TIMEOUT or 30")
+    timeout = {"type": float, "metavar": "SECONDS", "help": "per-request timeout, default GITEA_TIMEOUT or 30"}
+    root.add_argument("--timeout", default=None, **timeout)
     root.add_argument("--token-env", default="GITEA_TOKEN", help="variable holding an access token")
     sub = root.add_subparsers(dest="command", required=True)
     sub.add_parser("repo")
@@ -318,6 +319,9 @@ def parser() -> argparse.ArgumentParser:
     replace.add_argument("number", type=int)
     replace.add_argument("old")
     replace.add_argument("new")
+    for command in sub.choices.values():
+        # SUPPRESS: an absent option must not overwrite the value given before the command.
+        command.add_argument("--timeout", default=argparse.SUPPRESS, **timeout)
     return root
 
 
